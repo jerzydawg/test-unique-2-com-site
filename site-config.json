@@ -1,0 +1,39 @@
+{
+  "domain": "test-unique-2.com",
+  "siteName": "Test Unique Site 2",
+  "keyword": "Free Government Phone",
+  "ownerEmail": "test@example.com",
+  "designStyle": "advanced",
+  "designDNA": {
+    "colors": {
+      "primary": "#0F766E",
+      "secondary": "#374151",
+      "accent": "#DC2626",
+      "background": "#F8FAFC",
+      "text": "#1F2937",
+      "textOnPrimary": "#FFFFFF"
+    },
+    "typography": {
+      "heading": "Merriweather",
+      "body": "Source Sans Pro"
+    },
+    "shape": {
+      "buttonStyle": "rounded",
+      "cardStyle": "bordered",
+      "borderRadius": 24
+    },
+    "visualStyle": "eco-nature",
+    "advancedLayout": {
+      "heroVariant": "wave",
+      "cardLayout": "masonry",
+      "navStyle": "floating",
+      "footerStyle": "simple",
+      "borderRadius": "large",
+      "shadowStyle": "subtle",
+      "spacing": "airy"
+    }
+  },
+  "environment": "staging",
+  "createdAt": "2025-12-11T16:19:54.569Z",
+  "version": "1.0.0"
+}
