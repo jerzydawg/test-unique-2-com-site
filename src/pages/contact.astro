@@ -1,14 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getSiteName, getKeyword, getDomain, getSiteURL } from '../lib/site-config';
+import { getSiteName, getKeyword, getDomain, getSiteURL, getKeywordId } from '../lib/site-config';
+import { loadKeywordVariations } from '../lib/variations/shared/keyword-loader';
 
 const siteName = getSiteName();
 const keyword = getKeyword();
 const domain = getDomain();
 const siteURL = getSiteURL();
+const keywordId = getKeywordId();
 
-const title = `${keyword} - Get Help Now | ${siteName}`;
-const description = `Need help with your free government phone application? Contact Test Unique Site 2 for support, guidance, and answers to your questions about getting free phone service.`;
+// Load keyword-specific variations (H1, Meta) with error handling
+let h1Content = { h1: `Contact Us About ${keyword}` };
+let metaContent = { 
+  title: `${keyword} - Get Help Now | ${siteName}`,
+  description: `Need help with your free government phone application? Contact Test Unique Site 2 for support, guidance, and answers to your questions about getting free phone service.`
+};
+
+try {
+  const { getH1Variation, getMetaVariations } = await loadKeywordVariations(keywordId);
+  h1Content = getH1Variation(domain, 'contact');
+  metaContent = getMetaVariations(siteName, domain, 'contact');
+} catch (e) {
+  console.error('Failed to load keyword variations for contact page:', e);
+  // Will use fallback values above
+}
+
+const title = metaContent.title;
+const description = metaContent.description;
 ---
 
 <Layout title={title} description={description}>
@@ -77,7 +95,7 @@ const description = `Need help with your free government phone application? Cont
 
   <main class="container mx-auto px-4 py-8">
     <section class="mb-12">
-      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Free Government Phone</h1>
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">{h1Content.h1}</h1>
       
       <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
         <h2 class="text-3xl font-bold text-gray-800 mb-6">Get Help with Your Application Today</h2>

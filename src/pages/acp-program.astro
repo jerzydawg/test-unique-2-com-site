@@ -55,7 +55,8 @@ const faqData = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":
 };
 ---
 
-<Layout title={title} description={description}>
+const canonicalURL = `${siteURL}/acp-program/`;
+<Layout title={title} description={description} canonicalURL={canonicalURL}>
   <!-- Structured Data for Article -->
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <!-- FAQ Schema -->
@@ -79,7 +80,7 @@ const faqData = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":
     <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-8" style={`color: ${designDNA.colors.text};`}>
       <p class="text-blue-800 font-medium">
         <strong>Quick Fact:</strong> The ACP provides up to $30/month discount on internet and phone service ($75 on Tribal lands). 
-        <a href="/apply" rel="noreferrer" class="text-blue-600 hover:underline">Verify your eligibility now →</a>
+        <a href="/apply" rel="noopener noreferrer" class="text-blue-600 hover:underline">Verify your eligibility now →</a>
       </p>
     </div>
 
@@ -123,7 +124,7 @@ const faqData = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":
       <div class="bg-green-50 border border-green-200 rounded-lg p-6 mb-6" style={`color: ${designDNA.colors.text};`}>
         <h3 class="text-xl font-medium mb-4" style={`color: ${designDNA.colors.text};`}>Simple 4-Step Application Process</h3>
         <ol class="list-decimal list-inside space-y-3 text-green-700">
-          <li><strong>Check Eligibility:</strong> <a href="/apply" rel="noreferrer" class="text-green-600 hover:underline">Use our eligibility checker</a> to see if you qualify</li>
+          <li><strong>Check Eligibility:</strong> <a href="/apply" rel="noopener noreferrer" class="text-green-600 hover:underline">Use our eligibility checker</a> to see if you qualify</li>
           <li><strong>Gather Documents:</strong> Proof of income or program participation</li>
           <li><strong>Choose Provider:</strong> <a href="/providers" class="text-green-600 hover:underline">Find ACP providers</a> in your area</li>
           <li><strong>Apply Online:</strong> Complete application through your chosen provider</li>
@@ -192,7 +193,7 @@ const faqData = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":
       <h2 class="text-2xl font-bold mb-4" style={`color: ${designDNA.colors.text};`}>Ready to Get Connected?</h2>
       <p class="text-lg mb-6" style={`color: ${designDNA.colors.text};`}>Join millions of Americans who are already saving on their internet and phone service through the ACP program.</p>
       <div class="flex justify-center">
-        <a href="/apply" rel="noreferrer" class="inline-block py-4 px-10 text-lg font-bold rounded-xl shadow-lg hover:shadow-2xl transform hover:scale-105 active:scale-95 transition-all duration-300 no-underline text-center" style={`background: linear-gradient(135deg, ${designDNA.colors.accent} 0%, ${designDNA.colors.accentDark || designDNA.colors.accent} 100%); color: white;`}>
+        <a href="/apply" rel="noopener noreferrer" class="inline-block py-4 px-10 text-lg font-bold rounded-xl shadow-lg hover:shadow-2xl transform hover:scale-105 active:scale-95 transition-all duration-300 no-underline text-center" style={`background: linear-gradient(135deg, ${designDNA.colors.accent} 0%, ${designDNA.colors.accentDark || designDNA.colors.accent} 100%); color: white;`}>
           Check Your Eligibility
         </a>
         <a href="/providers" class="bg-transparent border-2 border-white hover:bg-white hover:text-blue-600 text-white font-bold py-4 px-8 rounded-lg text-lg transition duration-300 no-underline text-center">
